@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Relay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="ws">
+      <div class="ws-logo">R</div>
+      <div class="ws-name">Relay</div>
+    </div>
+    <button class="search-btn" id="openCmd">
+      <span>Search or ask anything</span><kbd>⌘K</kbd>
+    </button>
+    <nav id="nav"></nav>
+  </aside>
+
+  <main class="main">
+    <header class="header">
+      <div class="header-title" id="title"></div>
+      <div class="header-sub" id="subtitle"></div>
+      <div class="header-actions">
+        <button class="ghost-btn ai" id="catchUpBtn">✦ Catch me up</button>
+      </div>
+    </header>
+    <section class="feed" id="feed"></section>
+    <footer class="composer-wrap">
+      <div class="composer" id="composer">
+        <div class="ai-ring"></div>
+        <div class="editor" id="editor" contenteditable="true" role="textbox" aria-multiline="true"></div>
+        <div class="placeholder" id="placeholder"></div>
+        <div class="composer-bar">
+          <div class="bar-left">
+            <button class="mode-toggle" id="modeToggle" title="Toggle AI mode (⌘J)">✦ <span>AI</span></button>
+            <button class="chip" data-rewrite="clearer">Make clearer</button>
+            <button class="chip" data-rewrite="shorter">Shorter</button>
+            <button class="chip" data-rewrite="friendlier">Friendlier</button>
+          </div>
+          <button class="send" id="send" aria-label="Send">➤</button>
+        </div>
+      </div>
+      <div class="hint" id="hint"></div>
+    </footer>
+  </main>
+
+  <aside class="panel" id="panel" hidden>
+    <header class="panel-head">
+      <div class="panel-title" id="panelTitle"></div>
+      <button class="icon-x" id="closePanel" aria-label="Close">×</button>
+    </header>
+    <div class="panel-body" id="panelBody"></div>
+  </aside>
+</div>
+
+<div class="cmd-backdrop" id="cmd" hidden>
+  <div class="cmd">
+    <input id="cmdInput" placeholder="Jump to a channel, search messages, or ask a question…" autocomplete="off" />
+    <div class="cmd-results" id="cmdResults"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
